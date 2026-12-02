@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Rajput | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav.quick-links {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section.card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.15rem;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .badge.secondary {
+      background: rgba(148, 163, 184, 0.1);
+      color: #e2e8f0;
+      border-color: var(--border);
+    }
+
+    .project-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .project-highlights {
+      margin: 0.85rem 0 1.1rem 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .project-highlights li {
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="eyebrow">1st Semester Capstone Portfolio</span>
+      <h1>Aryan Rajput</h1>
+      <p class="subtitle">K.R. Mangalam University &bull; Batch 2026&ndash;2030</p>
+      <div class="meta-row">
+        <span><strong>Roll Number:</strong> 2601010074</span>
+        <span><strong>Current Semester:</strong> 1st Semester</span>
+        <span><strong>Target Track:</strong> Data Science</span>
+      </div>
+      <nav class="quick-links" aria-label="Primary links">
+        <a class="btn btn-primary" href="https://github.com/aryanrajput14299-ai/DeveloperPortfolio" target="_blank" rel="noopener noreferrer">View DeveloperPortfolio on GitHub</a>
+        <a class="btn btn-secondary" href="Portfolio/resume.pdf" target="_blank" rel="noopener noreferrer">Technical Resume (PDF)</a>
+        <a class="btn btn-secondary" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="card" id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a 1st-semester undergraduate student at K.R. Mangalam University (Batch 2026&ndash;2030) building a strong
+        engineering foundation in Linux systems, Bash automation, Python programming, and version-controlled software
+        workflows. Ahead of my planned Data Science specialization in Semester 3, I am focused on writing clean,
+        reproducible code and earning the CS50P Python certification before the end of Semester 2.
+      </p>
+    </section>
+
+    <section class="card" id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="badge">Python</span>
+        <span class="badge">Bash Shell Scripting</span>
+        <span class="badge">Linux</span>
+        <span class="badge secondary">Git &amp; GitHub</span>
+        <span class="badge secondary">REST APIs (curl &amp; jq)</span>
+        <span class="badge secondary">Markdown &amp; HTML/CSS</span>
+      </div>
+    </section>
+
+    <section class="card" id="projects">
+      <h2>Projects</h2>
+      <article class="project-card">
+        <div class="project-header">
+          <span class="project-title">DeveloperPortfolio</span>
+          <span class="project-tag">Linux &bull; Bash &bull; REST APIs &bull; GitHub Pages</span>
+        </div>
+        <p>
+          A structured four-part developer portfolio repository demonstrating workstation system profiling,
+          automated Bash reporting and tar.gz backup scripts, REST API inspection with <code>curl</code> and
+          <code>jq</code>, and career planning documentation.
+        </p>
+        <ul class="project-highlights">
+          <li><strong>Linux/:</strong> System hardware/OS profile and step-by-step binary number conversions.</li>
+          <li><strong>ShellScripts/:</strong> Executable <code>sysinfo.sh</code> reporting and <code>backup.sh</code> archival automation with logging.</li>
+          <li><strong>API/:</strong> GitHub &amp; JSONPlaceholder REST API captures and JSON field extraction via <code>jq</code>.</li>
+          <li><strong>Portfolio/:</strong> Technical resume PDF, semester-wise Data Science roadmap, and live GitHub Pages site.</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/aryanrajput14299-ai/DeveloperPortfolio" target="_blank" rel="noopener noreferrer">
+          Open Repository on GitHub &rarr;
+        </a>
+      </article>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">GitHub</div>
+          <a class="contact-link" href="https://github.com/aryanrajput14299-ai" target="_blank" rel="noopener noreferrer">
+            https://github.com/aryanrajput14299-ai
+          </a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <a class="contact-link" href="https://www.linkedin.com/in/aryan-a1b18a41a" target="_blank" rel="noopener noreferrer">
+            https://www.linkedin.com/in/aryan-a1b18a41a
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Aryan Rajput &bull; Roll No. 2601010074 &bull; K.R. Mangalam University (2026&ndash;2030)</p>
+    </footer>
+  </main>
+</body>
+</html>

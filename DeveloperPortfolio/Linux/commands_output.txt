@@ -1,0 +1,62 @@
+=== ls -la ~ ===
+total 100
+drwxr-x--- 13 divyansh_shukla divyansh_shukla  4096 Dec  1 18:13 .
+drwxr-xr-x  3 root            root             4096 Oct  7 19:44 ..
+-rw-------  1 divyansh_shukla divyansh_shukla 21860 Dec  1 20:17 .bash_history
+-rw-r--r--  1 divyansh_shukla divyansh_shukla   220 Oct  7 19:44 .bash_logout
+-rw-r--r--  1 divyansh_shukla divyansh_shukla  3771 Oct  7 19:44 .bashrc
+drwxr-x---  6 divyansh_shukla divyansh_shukla  4096 Nov 27 20:32 .cache
+drwxr-x---  6 divyansh_shukla divyansh_shukla  4096 Nov 29 12:08 .config
+-rw-r--r--  1 divyansh_shukla divyansh_shukla   278 Nov 29 12:09 .gitconfig
+-rw-------  1 divyansh_shukla divyansh_shukla    20 Nov 26 19:37 .lesshst
+drwx------  3 divyansh_shukla divyansh_shukla  4096 Oct  9 13:18 .local
+-rw-rw-r--  1 divyansh_shukla divyansh_shukla     0 Dec  2 18:24 .motd_shown
+-rw-r--r--  1 divyansh_shukla divyansh_shukla   807 Oct  7 19:44 .profile
+drwxr-x---  3 divyansh_shukla divyansh_shukla  4096 Nov 27 19:45 .texlive2025
+drwxr-xr-x  8 divyansh_shukla divyansh_shukla  4096 Dec  1 18:14 DeveloperPortfolio
+drwxr-xr-x  2 divyansh_shukla divyansh_shukla  4096 Dec  1 18:13 DeveloperPortfolio_Backups
+drwxr-xr-x  3 divyansh_shukla divyansh_shukla  4096 Nov 28 18:50 Divyansh-Ml
+drwxr-xr-x  7 divyansh_shukla divyansh_shukla  4096 Oct  9 14:26 Downloads
+-rw-r--r--  1 divyansh_shukla divyansh_shukla  1461 Nov 13 09:31 README.md
+drwxr-xr-x  2 divyansh_shukla divyansh_shukla  4096 Oct  9 14:22 cse103_backups
+drwxr-xr-x  5 divyansh_shukla divyansh_shukla  4096 Nov 26 19:52 cse103_lab
+drwxr-xr-x  3 divyansh_shukla divyansh_shukla  4096 Nov 27 20:31 technical_resume
+
+=== ps aux | head -10 ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1 12.5  0.1  24088 15376 ?        Ss   18:37   0:00 /sbin/init
+root           2  0.0  0.0   3820  2524 hvc0     Sl+  18:37   0:00 /init
+root           3  0.0  0.0   3680  2224 hvc0     S+   18:37   0:00 init-watcher
+root           7  0.0  0.0   3820  2296 hvc0     Sl+  18:37   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          44  2.3  0.2  42316 18632 ?        S<s  18:37   0:00 /usr/lib/systemd/systemd-journald
+systemd+      78  1.2  0.1  22432 14504 ?        Ss   18:37   0:00 /usr/lib/systemd/systemd-resolved
+root          85  5.4  0.1  34864 12100 ?        Ss   18:37   0:00 /usr/lib/systemd/systemd-udevd
+root         103  0.0  0.0  34620  7404 ?        S    18:37   0:00 (udev-worker)
+root         104  0.0  0.0  34620  7544 ?        S    18:37   0:00 (udev-worker)
+
+=== df -h ===
+Filesystem      Size  Used Avail Use% Mounted on
+none            3.8G     0  3.8G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+none            3.8G  4.0K  3.8G   1% /mnt/wsl
+drivers         450G  333G  117G  74% /usr/lib/wsl/drivers
+/dev/sdd       1007G  3.4G  953G   1% /
+none            3.8G   20K  3.8G   1% /mnt/wslg
+none            3.8G     0  3.8G   0% /usr/lib/wsl/lib
+rootfs          3.8G  3.4M  3.8G   1% /init
+none            3.8G  564K  3.8G   1% /run
+none            3.8G     0  3.8G   0% /run/lock
+none            3.8G     0  3.8G   0% /run/shm
+none            3.8G   64K  3.8G   1% /mnt/wslg/versions.txt
+none            3.8G   64K  3.8G   1% /mnt/wslg/doc
+C:\             450G  333G  117G  74% /mnt/c
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           3.8G     0  3.8G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           776M   12K  776M   1% /run/user/1000
+
+=== free -h ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       644Mi       6.4Gi       4.0Mi       676Mi       6.9Gi
+Swap:          2.0Gi          0B       2.0Gi
